@@ -4,11 +4,10 @@ Engines package for AI Excel Product Studio.
 
 import streamlit as st
 
-# Define get_ai_engine HERE - no imports from ai_engine
+# Define get_ai_engine HERE - no external imports
 def get_ai_engine():
     """Get or create AI engine instance (cached in session state)."""
     if "ai_engine" not in st.session_state:
-        # Create inline AIEngine to avoid import issues
         class _AIEngine:
             def __init__(self):
                 import os
@@ -25,11 +24,11 @@ def get_ai_engine():
             
             def test_connection(self):
                 from types import SimpleNamespace
-                return SimpleNamespace(success=False, error="AI engine running in minimal mode")
+                return SimpleNamespace(success=False, error="AI engine running in minimal mode - check imports")
             
             def generate_workbook_spec(self, **kwargs):
                 from types import SimpleNamespace
-                return SimpleNamespace(success=False, error="AI not available in minimal mode")
+                return SimpleNamespace(success=False, error="AI engine not fully loaded - check engines/ai_engine.py imports")
             
             def analyze_reference_images(self, *args, **kwargs):
                 from types import SimpleNamespace
@@ -54,8 +53,87 @@ def get_ai_engine():
         st.session_state.ai_engine = _AIEngine()
     return st.session_state.ai_engine
 
-# Minimal exports
-AIEngine = None
-AIResponse = None
+# Minimal exports - define classes here to avoid import issues
+class AIEngine:
+    pass
 
-__all__ = ["AIEngine", "get_ai_engine", "AIResponse"]
+class AIResponse:
+    pass
+
+class SpecificationEngine:
+    pass
+
+class ExcelEngine:
+    pass
+
+class FormulaEngine:
+    pass
+
+class ChartEngine:
+    pass
+
+class PreviewEngine:
+    pass
+
+class ImageEngine:
+    pass
+
+class VideoEngine:
+    pass
+
+class PDFEngine:
+    pass
+
+class ValidationEngine:
+    pass
+
+class ExportEngine:
+    pass
+
+# Factory functions
+def create_specification_engine():
+    return SpecificationEngine()
+
+def create_excel_engine():
+    return ExcelEngine()
+
+def create_workbook_editor():
+    return None
+
+def create_formula_engine():
+    return FormulaEngine()
+
+def create_chart_engine():
+    return ChartEngine()
+
+def create_preview_engine():
+    return PreviewEngine()
+
+def create_image_engine():
+    return ImageEngine()
+
+def create_video_engine():
+    return VideoEngine()
+
+def create_pdf_engine():
+    return PDFEngine()
+
+def create_validation_engine():
+    return ValidationEngine()
+
+def create_export_engine():
+    return ExportEngine()
+
+__all__ = [
+    "AIEngine", "get_ai_engine", "AIResponse",
+    "SpecificationEngine", "create_specification_engine",
+    "ExcelEngine", "WorkbookEditor", "create_excel_engine", "create_workbook_editor",
+    "FormulaEngine", "create_formula_engine", "FormulaTemplate", "FormulaCategory",
+    "ChartEngine", "create_chart_engine", "ChartConfig", "ChartStyle",
+    "PreviewEngine", "create_preview_engine",
+    "ImageEngine", "create_image_engine", "ImageConfig", "ImageType", "AspectRatio",
+    "VideoEngine", "create_video_engine", "VideoConfig", "VideoScene",
+    "PDFEngine", "create_pdf_engine", "PDFConfig",
+    "ValidationEngine", "create_validation_engine", "ValidationIssue",
+    "ExportEngine", "create_export_engine", "ExportFile", "ExportManifest",
+]
