@@ -89,7 +89,6 @@ class AIEngine:
         if not self.is_available():
             return AIResponse(success=False, error="AI engine not initialized")
         try:
-            # Build config dynamically
             if HAS_GENAI and types:
                 config = types.GenerateContentConfig(max_output_tokens=10, temperature=0.0)
             else:
@@ -197,7 +196,7 @@ def get_ai_engine() -> 'AIEngine':
     return st.session_state.ai_engine
 
 
-# Required imports at bottom to avoid circular issues
+# Required imports
 import json
 import time
 from typing import Optional, Dict, Any, List, Union
