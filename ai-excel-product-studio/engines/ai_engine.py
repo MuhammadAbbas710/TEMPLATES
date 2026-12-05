@@ -196,18 +196,18 @@ def get_ai_engine() -> 'AIEngine':
     return st.session_state.ai_engine
 
 
-# Required imports
-import json
-import time
-from typing import Optional, Dict, Any, List, Union
-from dataclasses import dataclass
-from pathlib import Path
-
-try:
-    from google import genai
-    from google.genai import types
-    HAS_GENAI = True
-except ImportError:
-    HAS_GENAI = False
-    genai = None
-    types = None
+# Required imports (moved to top in actual file - keeping here for reference)
+# import json
+# import time
+# from typing import Optional, Dict, Any, List, Union
+# from dataclasses import dataclass
+# from pathlib import Path
+#
+# try:
+#     from google import genai
+#     from google.genai import types
+#     HAS_GENAI = True
+# except ImportError:
+#     HAS_GENAI = False
+#     genai = None
+#     types = None
