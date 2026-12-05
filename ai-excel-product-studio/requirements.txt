@@ -1,0 +1,35 @@
+# Core Framework
+streamlit>=1.35.0,<1.40.0
+
+# Google AI
+google-genai>=0.3.0,<1.0.0
+
+# Excel Processing
+openpyxl>=3.1.2,<4.0.0
+pandas>=2.1.0,<3.0.0
+numpy>=1.26.0,<2.0.0
+
+# Data Visualization
+matplotlib>=3.8.0,<4.0.0
+plotly>=5.18.0,<6.0.0
+
+# Image Processing
+Pillow>=10.0.0,<11.0.0
+
+# PDF Generation
+reportlab>=4.0.0,<5.0.0
+
+# Video Generation (optional - graceful fallback)
+moviepy>=1.0.3,<2.0.0
+
+# Validation & Models
+pydantic>=2.5.0,<3.0.0
+pydantic-settings>=2.1.0,<3.0.0
+
+# Utilities
+python-dotenv>=1.0.0,<2.0.0
+typing-extensions>=4.8.0,<5.0.0
+
+# Testing
+pytest>=7.4.0,<8.0.0
+pytest-cov>=4.1.0,<5.0.0

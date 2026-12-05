@@ -1,0 +1,21 @@
+# System packages required for AI Excel Product Studio
+# These are installed via apt-get on Streamlit Community Cloud
+
+# FFmpeg for video generation
+ffmpeg
+
+# LibreOffice for formula recalculation (optional)
+libreoffice
+
+# Fonts for image generation
+fonts-dejavu-core
+fonts-liberation
+fonts-noto-color-emoji
+
+# Image processing libraries
+libjpeg-dev
+libpng-dev
+libwebp-dev
+
+# For PDF generation (ReportLab)
+python3-dev
