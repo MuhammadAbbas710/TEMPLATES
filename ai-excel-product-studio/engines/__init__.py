@@ -12,31 +12,60 @@ def get_ai_engine():
         st.session_state.ai_engine = AIEngine()
     return st.session_state.ai_engine
 
-# Import and export all engine classes
+# Import and export all REAL engine classes
 try:
     from .ai_engine import AIEngine, AIResponse
+except ImportError:
+    AIEngine = AIResponse = None
+
+try:
     from .specification_engine import SpecificationEngine, create_specification_engine
+except ImportError:
+    SpecificationEngine = create_specification_engine = None
+
+try:
     from .excel_engine import ExcelEngine, create_excel_engine
+except ImportError:
+    ExcelEngine = create_excel_engine = None
+
+try:
     from .formula_engine import FormulaEngine, create_formula_engine
+except ImportError:
+    FormulaEngine = create_formula_engine = None
+
+try:
     from .chart_engine import ChartEngine, create_chart_engine
+except ImportError:
+    ChartEngine = create_chart_engine = None
+
+try:
     from .preview_engine import PreviewEngine, create_preview_engine
+except ImportError:
+    PreviewEngine = create_preview_engine = None
+
+try:
     from .image_engine import ImageEngine, create_image_engine
+except ImportError:
+    ImageEngine = create_image_engine = None
+
+try:
     from .video_engine import VideoEngine, create_video_engine
+except ImportError:
+    VideoEngine = create_video_engine = None
+
+try:
     from .pdf_engine import PDFEngine, create_pdf_engine
+except ImportError:
+    PDFEngine = create_pdf_engine = None
+
+try:
     from .validation_engine import ValidationEngine, create_validation_engine
+except ImportError:
+    ValidationEngine = create_validation_engine = None
+
+try:
     from .export_engine import ExportEngine, create_export_engine
 except ImportError:
-    # Fallbacks
-    AIEngine = AIResponse = None
-    SpecificationEngine = create_specification_engine = None
-    ExcelEngine = create_excel_engine = None
-    FormulaEngine = create_formula_engine = None
-    ChartEngine = create_chart_engine = None
-    PreviewEngine = create_preview_engine = None
-    ImageEngine = create_image_engine = None
-    VideoEngine = create_video_engine = None
-    PDFEngine = create_pdf_engine = None
-    ValidationEngine = create_validation_engine = None
     ExportEngine = create_export_engine = None
 
 __all__ = [
